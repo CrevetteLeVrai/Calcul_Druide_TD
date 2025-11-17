@@ -1,5 +1,11 @@
+"""
+Implémente un calculateur simple en notation polonaise inversée (RPN).
+Gère les opérations de base et la saisie utilisateur.
+"""
+from typing import Union
+
 class Pile:
-    """Classe pour gérer une pile."""
+    """Une classe pour gérer une pile."""
     
     def __init__(self):
         """Initialise la pile """
@@ -30,7 +36,7 @@ OPERATIONS = {
     '+': lambda a, b: a + b,
     '-': lambda a, b: a - b,
     '*': lambda a, b: a * b,
-    '/': lambda a, b: a // b,
+    '/': lambda a, b: a // b, 
 }
 
 def appliquer_operation(pile: Pile, operateur: str):
@@ -51,14 +57,15 @@ def traiter_jeton(jeton: str, pile: Pile):
     try:
         nombre = int(jeton)
         pile.empiler(nombre)
-    except ValueError:
+    except ValueError as e:  # <-- MODIFIÉ pour W0707
         if jeton in OPERATIONS:
             appliquer_operation(pile, jeton)
         else:
-            raise ValueError(f"Jeton inconnu : '{jeton}'")
+            # On chaîne l'exception 'e' (l'échec du int())
+            raise ValueError(f"Jeton inconnu : '{jeton}'") from e
 
-def calcul_druide(expression: str) -> float | int | str:
-    """  Fonction principale qui orchestre le calcul et gère les erreurs  """
+def calcul_druide(expression: str) -> Union[float, int, str]:
+    """  Fonction principale qui orchestre le calcul et gère les erreurs   """
     pile_de_calcul = Pile()
     
     jetons = expression.split()
@@ -78,7 +85,7 @@ def calcul_druide(expression: str) -> float | int | str:
         return f"ERREUR: {e}"
 
 def gerer_saisie():
-    """  Fonction qui gère la boucle de saisie de l'utilisateur  """
+    """  Fonction qui gère la boucle de saisie de l'utilisateur   """
     print("--- Calculateur du Druide ---")
     print("(Tapez 'quitter' pour arrêter)")
 
