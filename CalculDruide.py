@@ -1,5 +1,5 @@
 class Pile:
-    """Une classe pour gérer une pile."""
+    """Classe pour gérer une pile."""
     
     def __init__(self):
         """Initialise la pile """
